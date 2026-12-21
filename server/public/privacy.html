@@ -3,8 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Nomva</title>
-  <meta name="description" content="Nomva Privacy Policy — how we handle your data, what we collect, and your rights.">
+
+  <title>Nomva Privacy | Food, Health &amp; Account Data</title>
+  <meta name="description" content="Read how Nomva handles food logs, weight, water, account sync, backups and AI requests, plus your privacy, recovery and deletion choices.">
+  <link rel="canonical" href="https://nomva.nerdquad.com/privacy.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nomva">
+  <meta property="og:title" content="Nomva Privacy | Food, Health &amp; Account Data">
+  <meta property="og:description" content="Read how Nomva handles food logs, weight, water, account sync, backups and AI requests, plus your privacy, recovery and deletion choices.">
+  <meta property="og:url" content="https://nomva.nerdquad.com/privacy.html">
+  <meta property="og:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1350">
+  <meta property="og:image:alt" content="Nomva: free food search and optional Pro AI meal logging">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nomva Privacy | Food, Health &amp; Account Data">
+  <meta name="twitter:description" content="Read how Nomva handles food logs, weight, water, account sync, backups and AI requests, plus your privacy, recovery and deletion choices.">
+  <meta name="twitter:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://nomva.nerdquad.com/privacy.html#webpage",
+  "url": "https://nomva.nerdquad.com/privacy.html",
+  "name": "Nomva Privacy | Food, Health & Account Data",
+  "description": "Read how Nomva handles food logs, weight, water, account sync, backups and AI requests, plus your privacy, recovery and deletion choices.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://nomva.nerdquad.com/#website"
+  }
+}
+  </script>
   <style>
     :root {
       --bg: #fcf7f1;
@@ -190,6 +220,7 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
+        <a href="/app/">Web app</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
         <a href="mailto:jerry@nerdquad.com">jerry@nerdquad.com</a>
@@ -201,8 +232,14 @@
 <p>Last updated: December 21, 2026</p>
 <h2>Overview</h2>
 <p>Nomva helps you track meals, hydration, activity-based calorie targets, and weight. This policy describes current Nomva data handling. We do not sell personal information or use health data for advertising.</p>
+<p>Nomva&#x27;s web app is available at <a href="https://nomva.nerdquad.com/app/">nomva.nerdquad.com/app</a>. Shared-account features require a mobile version that includes Account &amp; Sync. Older iPhone versions keep their existing local behavior. The Android app is in release preparation and is not yet publicly available on Google Play, so Google Play purchases are not available yet.</p>
 <h2>Information stored on your device</h2>
-<p>Food logs, water entries, goals, weight history, custom foods, chat history, and related logging records are stored in the app&#x27;s local storage. The iPhone app uses iOS data protection, and the Android app uses its app-private storage; neither is a separate password-protected vault. Nomva does not currently mirror this application history through CloudKit or maintain a server copy for history recovery.</p>
+<p>Food logs, water entries, goals, weight history, custom foods, chat history, and related logging records are stored locally. The iPhone app uses iOS data protection, Android uses its app-private storage, and the web app uses your browser&#x27;s storage. These are not separate password-protected vaults. In local mode, Nomva does not upload this history for account synchronization. Browser data can be lost if you clear site data, use a temporary browsing session, or lose the device.</p>
+<h2>Optional account and shared history</h2>
+<p>Creating an account requires your email address, a password, and consent to synchronize personal logging records. We also store an optional display name, account identifiers, password and recovery-key verification hashes, session records, and verified subscription information. Passwords are salted and hashed; recovery keys and session tokens are stored as verification hashes.</p>
+<p>When you choose account synchronization, Nomva sends food, water, weight, goals, profile, custom foods, chat history, saved meals, and shared preferences to its service. Weight records may include measurements previously imported from Apple Health or Health Connect, their source identifiers, and notes. Existing local history is imported only when you explicitly choose to import it; signing in alone does not silently upload it. Health permissions, device credentials, and platform-specific Health synchronization controls stay on the device. The browser reads synchronized Nomva records and does not directly access Apple Health or Health Connect.</p>
+<p>Account records travel over HTTPS and their stored payloads are encrypted on the server. This is not end-to-end encryption: Nomva&#x27;s service can decrypt records to provide synchronization and account exports. Separate account storage and authentication restrict access to the signed-in account. Changes made offline remain on that device until they successfully synchronize. Conflicting edits require your choice, and deleted records are retained as synchronization markers so another device does not silently restore them.</p>
+<p>You receive a recovery key when creating an account or replacing the key. Keep it in a safe place outside Nomva; it can reset your password and revoke other sessions. When email delivery is available, we also send confirmation and password-reset codes to your account email through an email delivery provider, which receives your address and that message, never your history. Resetting your password by email signs out your devices and replaces your recovery key.</p>
 <h2>Apple Health, Health Connect, and Garmin</h2>
 <p>On iPhone, with your permission, Nomva reads active energy and body weight from Apple Health. Activity totals are refreshed on the device to update the selected activity source&#x27;s calorie target. If you enable Save Nomva Weigh-ins, Nomva writes your Nomva-authored weights and their corrections to Apple Health. Removing one of those weights can also remove Nomva&#x27;s corresponding Health sample after the undo period. Removing an imported weight in Nomva hides it locally without deleting another app&#x27;s Health sample.</p>
 <p>On Android, with your permission and the matching in-app sync controls enabled, Nomva reads up to 30 days of body weight and active calories from Health Connect. It can write weigh-ins you add in Nomva to Health Connect and delete its corresponding Health Connect records when you delete them in Nomva. Deleting an imported weight from Nomva does not delete another app&#x27;s Health Connect record. Nomva stores local record identifiers and sync settings to limit duplicate imports and manage its own exports. You can manage Health Connect permissions in Android settings and turn off import, export, or activity reading in Nomva.</p>
@@ -211,16 +248,20 @@
 <p>Automatically imported Apple Health or Health Connect measurements and local weight notes are not attached to cloud AI requests. Supported weight-history questions are answered locally. Information you explicitly include in an AI message or chosen photo may be processed as described below. On iPhone, you can change Health permissions in the Health app and stop import/export in Nomva&#x27;s Weight Sync settings.</p>
 <h2>AI processing and food lookup</h2>
 <p>When you use cloud AI, your request text, limited relevant conversation or food context, and photos you choose to analyze are sent through Nomva&#x27;s service to Anthropic, which provides the Claude AI models, for processing. Food and restaurant lookup may use online sources. Do not include information you do not want processed by these services. Provider processing is subject to that provider&#x27;s policies.</p>
-<p>Nomva does not intentionally retain full AI conversations or photos on its server after processing, and production diagnostics exclude raw request and response content. The service caches food names, lookup aliases, nutrition estimates, and published nutrition sources to improve future lookups; this cache is separate from your personal diary. Published lookup records normally expire after 180 days and estimates after 30 days.</p>
+<p>The AI processing service does not intentionally retain full conversations or photos after processing, and production diagnostics exclude raw request and response content. If you enable account synchronization, your saved chat messages are separately retained in your account as shared history. Photos chosen for analysis are not stored as synchronized history. The service caches food names, lookup aliases, nutrition estimates, and published nutrition sources to improve future lookups; this cache is separate from your personal diary. Published lookup records normally expire after 180 days and estimates after 30 days.</p>
 <p>The bundled food catalog combines USDA FoodData Central and Open Food Facts records, including Open Food Facts fields merged into some USDA rows. The complete combined catalog is available under the Open Database License; see <a href="https://nomva.nerdquad.com/data-sources.html">food data sources and license</a> for attribution and a machine-readable download. Barcode lookup first checks that catalog and device cache. If needed, the barcode is sent directly to Open Food Facts without your chat or weight history. Manual logging is available without cloud AI.</p>
+<p>Web catalog search sends the search terms or barcode to Nomva&#x27;s server, including in local mode. It does not send your local diary with the search. Raw catalog queries are excluded from production diagnostics. The web app needs a connection to search the server catalog; cached records and local logging remain available while its open page is offline.</p>
 <h2>Diagnostics, access, and purchases</h2>
 <p>Nomva uses limited operational diagnostics such as hashed app identifiers, request route, response status, duration, model, and token counts. These records exclude raw chat text, photos, food names, barcodes, and weight values and are retained for up to 90 days. On iPhone, remove linked diagnostics in Settings → AI &amp; Privacy → Delete Cloud Analytics. On Android, contact support to request deletion of linked service diagnostics.</p>
-<p>The service retains authentication, subscription-verification, and request-limit records needed to provide and protect access. Apple handles iPhone subscription payments; Google Play handles Android subscription payments. Nomva receives verified entitlement information; it does not receive your payment-card details. Nomva does not include advertising frameworks or third-party analytics SDKs.</p>
+<p>On iPhone, versions with crash reporting send a crash report to Google&#x27;s Firebase Crashlytics service after the app closes unexpectedly. A report contains a technical trace of where the app stopped, the app and iOS versions, the iPhone model, device state such as free memory, and an installation identifier created by Firebase. Nomva does not add your account, email, food, weight, chat, photo, or health data to a crash report, and crash reports are not used for advertising. Google processes them for Nomva and retains them for 90 days.</p>
+<p>The service retains authentication, subscription-verification, and request-limit records needed to provide and protect access. Apple handles iPhone subscription payments; Google Play handles Android subscription payments when available. Linking a verified purchase to your Nomva account makes its active Pro access available on other supported clients. A store purchase can belong to only one Nomva account at a time. Nomva receives verified entitlement information and purchase identifiers; it does not receive your payment-card details. The web app does not currently sell a separate subscription. Nomva does not include advertising frameworks or third-party analytics SDKs; the iPhone crash reporting described above is the only third-party diagnostics SDK.</p>
 <h2>Backups and recovery</h2>
-<p>Application history is excluded from automatic device backup. Export a JSON backup in Settings → Backup &amp; Export before replacing your device or reinstalling Nomva. Exported backups and CSV reports contain personal information and are not password encrypted by Nomva; you choose where to save or share them. Their protection and retention depend on that destination. The Android and iPhone JSON backup formats are different and cannot be restored across platforms. The iPhone app keeps a protected local recovery copy before restoring an archive. That local copy cannot recover data after the app or device is lost. The Android app merges a selected backup into its local history without making a separate recovery copy.</p>
+<p>Local mobile application history is excluded from automatic device backup. In local mode, export a JSON backup in Settings → Backup &amp; Export before replacing your device or reinstalling Nomva. Exported backups and CSV reports contain personal information and are not password encrypted by Nomva; you choose where to save or share them. Their protection and retention depend on that destination. The Android and iPhone local JSON backup formats are different and cannot be restored across platforms. The iPhone app keeps a protected local recovery copy before restoring an archive. That local copy cannot recover data after the app or device is lost. The Android app merges a selected backup into its local history without making a separate recovery copy.</p>
+<p>With account synchronization enabled, successfully synchronized records can be downloaded by signing into the same account on another supported client. Unsynchronized changes cannot be recovered from the server. You can export your account records as versioned JSON; this shared-record export is different from a native app&#x27;s local restore archive. Nomva makes encrypted database backups on its server and retains up to seven daily snapshots. These backups do not provide an independent off-site recovery guarantee.</p>
 <p>Older Nomva versions may have placed copies in your private iCloud account. The current app preserves existing local history and does not automatically delete those older cloud copies; manage them in Apple Settings. Apple Health maintains its own history and synchronization separately.</p>
 <h2>Deletion and your choices</h2>
-<p>You can delete entries in Nomva, stop Apple Health or Health Connect sharing, disconnect the Garmin activity connection, request deletion of linked cloud diagnostics, and export your data. Removing Nomva deletes its local app history and any local recovery copies; it does not automatically delete separately exported files, Apple Health or Health Connect records, older iCloud copies, or server-side Garmin credentials. Disconnect Garmin before removing the app, or contact support for assistance with remaining service records.</p>
+<p>You can delete entries in Nomva, stop Apple Health or Health Connect sharing, disconnect the Garmin activity connection, request deletion of linked cloud diagnostics, and export your data. Synced record deletions propagate to your other account clients when they reconnect. Account history and change markers remain until you delete the account. Deleting your account requires your password, revokes its sessions, and removes its active server history and account linkage. Deleted information may remain in the encrypted daily backups for up to seven days; limited operational diagnostics follow the retention period described above. Encrypted purchase-verification evidence may remain without its deleted account linkage to prevent purchase replay and process store events; request-limit records expire separately, normally within 24 hours.</p>
+<p>Signing out does not delete your cloud account. On iPhone, deleting an account keeps a protected local recovery backup and saved device history, including your original guest history; remove the app to remove its remaining local copies. Use account deletion to remove server history, and separately clear device or browser copies that you no longer want. Removing Nomva or clearing browser storage does not automatically delete cloud history, exported files, Apple Health or Health Connect records, older iCloud copies, or server-side Garmin credentials. Disconnect Garmin before removing the app, or contact support for assistance with remaining service records. Deleting an account or uninstalling Nomva does not cancel a subscription; manage it with the store used for the purchase.</p>
 <h2>Changes and contact</h2>
 <p>We update this page when our data practices change. For privacy requests, support, or questions about retained service records, contact <a href="mailto:jerry@nerdquad.com">jerry@nerdquad.com</a>.</p>
 </main>
