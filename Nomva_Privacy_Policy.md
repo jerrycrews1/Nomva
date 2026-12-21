@@ -1,6 +1,6 @@
 # Privacy Policy for Nomva
 
-Last updated: September 27, 2026
+Last updated: December 21, 2026
 
 ## Overview
 Nomva helps you track meals, hydration, activity-based calorie targets, and weight. This policy describes current Nomva data handling. We do not sell personal information or use health data for advertising.
@@ -20,7 +20,7 @@ A separate optional Garmin activity connection uses Nomva's server to receive da
 Automatically imported Apple Health or Health Connect measurements and local weight notes are not attached to cloud AI requests. Supported weight-history questions are answered locally. Information you explicitly include in an AI message or chosen photo may be processed as described below. On iPhone, you can change Health permissions in the Health app and stop import/export in Nomva's Weight Sync settings.
 
 ## AI processing and food lookup
-When you use cloud AI, your request text, limited relevant conversation or food context, and photos you choose to analyze are sent through Nomva's service to OpenAI for processing. Food and restaurant lookup may use online sources. Do not include information you do not want processed by these services. Provider processing is subject to that provider's policies.
+When you use cloud AI, your request text, limited relevant conversation or food context, and photos you choose to analyze are sent through Nomva's service to Anthropic, which provides the Claude AI models, for processing. Food and restaurant lookup may use online sources. Do not include information you do not want processed by these services. Provider processing is subject to that provider's policies.
 
 Nomva does not intentionally retain full AI conversations or photos on its server after processing, and production diagnostics exclude raw request and response content. The service caches food names, lookup aliases, nutrition estimates, and published nutrition sources to improve future lookups; this cache is separate from your personal diary. Published lookup records normally expire after 180 days and estimates after 30 days.
 
