@@ -3,8 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support — Nomva</title>
-  <meta name="description" content="Nomva Support — get help, find answers, and contact us.">
+
+  <title>Nomva Support | Food Logging, Account &amp; History Help</title>
+  <meta name="description" content="Get help with Nomva food logging, portions, account sign-in, history import, backups and Pro subscriptions. Find setup steps and contact support.">
+  <link rel="canonical" href="https://nomva.nerdquad.com/support.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nomva">
+  <meta property="og:title" content="Nomva Support | Food Logging, Account &amp; History Help">
+  <meta property="og:description" content="Get help with Nomva food logging, portions, account sign-in, history import, backups and Pro subscriptions. Find setup steps and contact support.">
+  <meta property="og:url" content="https://nomva.nerdquad.com/support.html">
+  <meta property="og:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1350">
+  <meta property="og:image:alt" content="Nomva: free food search and optional Pro AI meal logging">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nomva Support | Food Logging, Account &amp; History Help">
+  <meta name="twitter:description" content="Get help with Nomva food logging, portions, account sign-in, history import, backups and Pro subscriptions. Find setup steps and contact support.">
+  <meta name="twitter:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://nomva.nerdquad.com/support.html#webpage",
+  "url": "https://nomva.nerdquad.com/support.html",
+  "name": "Nomva Support | Food Logging, Account & History Help",
+  "description": "Get help with Nomva food logging, portions, account sign-in, history import, backups and Pro subscriptions. Find setup steps and contact support.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://nomva.nerdquad.com/#website"
+  }
+}
+  </script>
   <style>
     :root {
       --bg: #fcf7f1;
@@ -191,6 +221,14 @@
       margin-bottom: 0;
     }
 
+    .faq-item ol {
+      margin: 12px 0;
+      padding-left: 24px;
+      line-height: 1.7;
+    }
+
+    .faq-item li + li { margin-top: 6px; }
+
     /* ── Footer ── */
     .footer {
       margin-top: 32px;
@@ -230,6 +268,7 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
+        <a href="/app/">Web app</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
         <a href="mailto:jerry@nerdquad.com">jerry@nerdquad.com</a>
@@ -240,6 +279,7 @@
       <div class="eyebrow">We're Here to Help</div>
       <h1>Support</h1>
       <p class="subtitle">Need help with Nomva? Find answers below or reach out directly.</p>
+      <p>Use <a href="/app/">Nomva on the web</a> for logging and shared history. Connecting existing iPhone history requires an app version with Account &amp; Sync and a separate import; <a href="#connect-iphone-history">see the iPhone setup steps</a>. Older iPhone versions keep their existing local behavior. Android is in release preparation and is not yet publicly available on Google Play.</p>
 
       <div class="contact-card">
         <h2>Contact Us</h2>
@@ -250,6 +290,39 @@
       </div>
 
       <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item" id="connect-iphone-history">
+        <strong>How do I connect my iPhone history to the web app?</strong>
+        <p>Update Nomva on your iPhone, then use Account &amp; Sync in Settings to connect a Nomva account. Account and history sync are free; Pro is not required. Bringing existing local history across takes a separate, explicit import.</p>
+        <ol>
+          <li>Open <b>Settings &gt; Account &amp; Sync</b> (called <b>Nomva Account</b> in some older account-capable versions). Choose <b>Create Account</b>, or <b>Sign In</b> if you already have a Nomva email-and-password account.</li>
+          <li>If creating an account, confirm your email with the code we send, if Nomva asks for one. You can also save the recovery key shown once somewhere outside Nomva; either one can reset your password. Nomva does not offer Sign in with Apple.</li>
+          <li>Tap <b>Enable Sync and Import My Local History</b>. Signing in alone does not import existing local history. Wait for the changes-waiting-to-sync count to clear, using <b>Sync Now</b> if needed.</li>
+          <li>Open <a href="/app/">Nomva on the web</a> and sign in with the same Nomva email and password.</li>
+        </ol>
+        <p>Nomva makes a protected local backup before the import and keeps the original guest history on your iPhone. Unsynced changes remain on that phone; keep a separate JSON backup outside the app before reinstalling or changing phones.</p>
+        <p>If your existing history does not appear on the web after import, keep your original iPhone records and backup, and contact support. Do not delete the app or overwrite your history to try to make it appear.</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>What happens when I log offline or two devices change the same entry?</strong>
+        <p>Your edits stay on the device until synchronization succeeds. Keep the app or browser page available and reconnect to upload them. If two devices edit the same record, review the conflict and choose which version to keep. Deleted entries stay deleted unless you explicitly choose to restore them. An entry keeps the day assigned when you logged it, even if you later change time zones.</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>Does Pro follow my account?</strong>
+        <p>A verified active store purchase is designed to provide Pro on supported clients after it is linked to a Nomva account. Link it from the iPhone that made the purchase, using Restore Purchases in Nomva if Pro does not appear. One purchase can be linked to one Nomva account; do not buy a second subscription to solve a linking error. The web app does not currently sell a separate subscription, and Google Play purchases are not available yet. Expired, refunded, and test-only purchases do not grant production account Pro.</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>I forgot my password. How do I recover my account?</strong>
+        <p>Choose Forgot Password. If email reset is offered, enter your account email, then the code we send and a new password. Otherwise, or if you can’t open that email, enter your email, your newest recovery key, and a new password. Either way your other devices are signed out and the old recovery key stops working; sign in again on each device with the new password. You can replace the key while signed in by confirming your password. Never send a password, recovery key, or session token to support.</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>Can the browser read Apple Health or Health Connect?</strong>
+        <p>The browser displays weight records that you chose to synchronize through Nomva. Health permissions and reading or writing Health records remain in the native app on the relevant device. Automatically imported measurements and local weight notes are not automatically included in cloud AI requests; supported weight-history questions are answered locally.</p>
+      </div>
 
       <div class="faq-item">
         <strong>How do I log a meal?</strong>
@@ -278,12 +351,12 @@
 
       <div class="faq-item">
         <strong>Does Nomva work with Garmin?</strong>
-        <p>An optional Garmin connection can supply daily activity summaries through Nomva Cloud. On iPhone, Garmin weight history follows Garmin Connect → Apple Health → Nomva; Nomva weigh-ins can go back to Apple Health, but are not written to Garmin. On Android, weight and active-calorie sharing uses Health Connect with your permission. Direct Garmin weight import is not provided.</p>
+        <p>An optional Garmin connection can supply daily activity summaries through Nomva Cloud. On iPhone, Garmin weight history follows Garmin Connect → Apple Health → Nomva; Nomva weigh-ins can go back to Apple Health, but are not written to Garmin. On Android, Nomva can read weight and active calories from Health Connect and share Nomva-authored weigh-ins there with your permission. Direct Garmin weight import is not provided.</p>
       </div>
 
       <div class="faq-item">
         <strong>Is my data private?</strong>
-        <p>Food, water, and weight logs stay in the app's local storage unless you export or explicitly send information through a cloud feature. Automatic device backup is disabled for app history. On iPhone, Apple Health measurements are read on-device; on Android, Health Connect permissions control weight and activity access. Optional Garmin activity and AI features use Nomva Cloud. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
+        <p>Local mode keeps your diary on the device. Optional account synchronization sends selected history, including synced chat and imported weight records, to Nomva's service with your consent. Stored account payloads are encrypted on the server; this is not end-to-end encryption. Web catalog search sends your query to the server without your local diary. Automatic mobile backup is disabled for app history. See our <a href="/privacy.html">Privacy Policy</a> for retention, Health permissions, AI processing, and deletion choices.</p>
       </div>
 
       <div class="faq-item">
@@ -293,7 +366,7 @@
 
       <div class="faq-item">
         <strong>How do I export my data?</strong>
-        <p>Go to Settings &gt; Backup &amp; Export. You can export a CSV report for your coach or a full JSON backup of all your data.</p>
+        <p>For native local history, go to Settings &gt; Backup &amp; Export for a CSV report or JSON backup. For synchronized history, use the account export control to download versioned JSON with your account records. The shared-record export and native restore archives have different formats. Exported files contain personal information and are not password encrypted by Nomva. Health stores and account connections are separate.</p>
       </div>
 
       <div class="faq-item">
@@ -310,7 +383,11 @@
       </div>
       <div class="faq-item">
         <strong>Will my history survive reinstalling or changing phones?</strong>
-        <p>Export a JSON backup first using Settings &gt; Backup &amp; Export, and keep the file outside Nomva. Local app history is excluded from automatic device backup; CSV is for reading, not restoring. Android and iPhone JSON backup formats are different and cannot be restored across platforms. Both restores merge records; the iPhone app makes a local recovery copy before restore, while the Android app does not. Apple Health and Health Connect histories are separate from your Nomva food and chat history. Exported files contain personal information, so choose a destination you trust.</p>
+        <p>History that successfully synchronized can be downloaded by signing into the same account on another supported client. Unsynchronized changes stay only on the originating device. In local mode, export a JSON backup first and keep it outside Nomva; local app history is excluded from automatic device backup, and clearing browser site data removes local browser history. Android and iPhone local backup formats cannot be restored across platforms. The iPhone app makes a recovery copy before local restore; Android merges without a separate recovery copy. Apple Health and Health Connect histories remain separate.</p>
+      </div>
+      <div class="faq-item">
+        <strong>How do I delete my account or leave a shared device?</strong>
+        <p>Use account deletion and confirm your password to remove active cloud account history and revoke its sessions. Encrypted daily backups may retain deleted records for up to seven days. On iPhone, deleting an account keeps a protected local recovery backup and saved device history, including your original guest history; remove the app to remove its remaining local copies. Signing out leaves your cloud account in place; clear the device or browser cache separately when leaving a shared device. Remove exported files and Health records separately if desired. Account deletion does not cancel a store subscription; manage it with Apple or Google Play.</p>
       </div>
     </main>
 

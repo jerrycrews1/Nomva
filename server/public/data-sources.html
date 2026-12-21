@@ -3,12 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Food data sources and license | Nomva</title>
+
+  <title>Nomva Food Data Sources | USDA, Open Food Facts &amp; License</title>
+  <meta name="description" content="Learn where Nomva food and nutrition data comes from. Read USDA and Open Food Facts attribution, database licenses and complete catalog download links.">
+  <link rel="canonical" href="https://nomva.nerdquad.com/data-sources.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nomva">
+  <meta property="og:title" content="Nomva Food Data Sources | USDA, Open Food Facts &amp; License">
+  <meta property="og:description" content="Learn where Nomva food and nutrition data comes from. Read USDA and Open Food Facts attribution, database licenses and complete catalog download links.">
+  <meta property="og:url" content="https://nomva.nerdquad.com/data-sources.html">
+  <meta property="og:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1350">
+  <meta property="og:image:alt" content="Nomva: free food search and optional Pro AI meal logging">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nomva Food Data Sources | USDA, Open Food Facts &amp; License">
+  <meta name="twitter:description" content="Learn where Nomva food and nutrition data comes from. Read USDA and Open Food Facts attribution, database licenses and complete catalog download links.">
+  <meta name="twitter:image" content="https://nomva.nerdquad.com/nomva-launch-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://nomva.nerdquad.com/data-sources.html#webpage",
+  "url": "https://nomva.nerdquad.com/data-sources.html",
+  "name": "Nomva Food Data Sources | USDA, Open Food Facts & License",
+  "description": "Learn where Nomva food and nutrition data comes from. Read USDA and Open Food Facts attribution, database licenses and complete catalog download links.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://nomva.nerdquad.com/#website"
+  }
+}
+  </script>
   <style>
     body { margin: 0; padding: 32px 20px; background: #fcf7f1; color: #1d160f; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Avenir Next", sans-serif; }
     main { max-width: 760px; margin: auto; }
     h1, h2 { line-height: 1.2; }
     a { color: #9c4d08; }
+    code { overflow-wrap: anywhere; }
     .note { padding: 18px; border-radius: 14px; background: white; border: 1px solid #ead8c7; }
   </style>
 </head>
@@ -20,7 +52,9 @@
     <p>USDA FoodData Central provided the USDA reference and branded foods. Its data is public domain in the United States.</p>
     <div class="note">
       <h2>Download the complete database</h2>
-      <p>The exact machine-readable SQLite database bundled in Nomva 1.6 (build 46) and the 1.7 (build 47) TestFlight candidate is available as a <a href="https://github.com/jerrycrews1/Nomva/releases/download/food-db-9debd65e/foods.sqlite.gz">compressed SQLite download</a>. Uncompressed SHA-256: <code>9debd65ed41eadf15f9d1d01346e5b5115d3d8525f5d08cbdf6a6f38696be9df</code>.</p>
+      <p>The complete catalog currently used by the web app and Nomva's online food lookup is available as a <a href="/food-catalog.sqlite">SQLite download</a> (approximately 219 MB). It includes 804,289 food records. Uncompressed SHA-256: <code>3fa2854307ca252c7d932f3363ad516a8e1ebbd0832f9cce5e8520da5f74a828</code>. This is public food data, separate from personal account history.</p>
+      <p>The current native bundled catalog is available as a <a href="https://github.com/jerrycrews1/Nomva/releases/download/food-db-10f38800/foods.sqlite.gz">compressed SQLite download</a>. Uncompressed SHA-256: <code>10f388002ce57a8774c6b30fa5e4571ea6fbf17ba6f06a308a4a6c82239ddb38</code>.</p>
+      <p>The historical database bundled in Nomva 1.6 (build 46) and the 1.7 (build 47) TestFlight candidate remains available as a <a href="https://github.com/jerrycrews1/Nomva/releases/download/food-db-9debd65e/foods.sqlite.gz">compressed SQLite download</a>. Uncompressed SHA-256: <code>9debd65ed41eadf15f9d1d01346e5b5115d3d8525f5d08cbdf6a6f38696be9df</code>.</p>
     </div>
     <p>Barcodes not found in the bundled catalog may be looked up directly through Open Food Facts. Food labels and nutrition values can change or be incomplete. Check current packaging; Nomva cannot verify allergy safety or give medical advice.</p>
     <p><a href="/privacy.html">Privacy Policy</a> · <a href="/support.html">Support</a></p>
