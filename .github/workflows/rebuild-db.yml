@@ -77,6 +77,7 @@ jobs:
           NOMVA_USDA_DATASETS: ${{ steps.usda.outputs.datasets }}
           OPEN_FOOD_FACTS_PATH: open_food_facts/openfoodfacts-products.jsonl.gz
         run: |
+          set -euo pipefail
           # Stream the ~12 GB gzip through a FIFO so it does not exhaust runner disk.
           mkdir -p open_food_facts
           mkfifo "$OPEN_FOOD_FACTS_PATH"
@@ -85,11 +86,13 @@ jobs:
             > "$OPEN_FOOD_FACTS_PATH" &
           off_download_pid=$!
           trap 'kill "$off_download_pid" 2>/dev/null || true' EXIT
-          NOMVA_PREVIOUS_FOOD_DB="$PREVIOUS_DB" python scripts/build_db.py
+          NOMVA_PREVIOUS_FOOD_DB="$PREVIOUS_DB" python scripts/build_db.py 2>&1 \
+            | tee "$RUNNER_TEMP/food-db-build.log"
           wait "$off_download_pid"
           trap - EXIT
 
       - name: Validate against the pinned catalog
+        id: validate
         env:
           NOMVA_USDA_DATASETS: ${{ steps.usda.outputs.datasets }}
         run: |
@@ -106,6 +109,17 @@ jobs:
             --summary "$report" || status=$?
           cat "$report" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+      - name: Upload the diagnostic report
+        if: failure() && steps.validate.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: food-db-report
+          # The build log has the Open Food Facts skip counts by reason.
+          path: |
+            ${{ runner.temp }}/food-db-report.md
+            ${{ runner.temp }}/food-db-build.log
+          retention-days: 30
 
       - name: Set up Node for the server tests
         uses: actions/setup-node@v7

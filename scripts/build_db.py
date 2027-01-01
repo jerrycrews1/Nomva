@@ -26,6 +26,7 @@ Environment overrides:
   NOMVA_PREVIOUS_FOOD_DB  catalog being replaced; its row ids are kept
 """
 
+from collections import Counter
 from contextlib import closing
 import glob
 import gzip
@@ -251,7 +252,7 @@ def convert_unit(value, source_unit, target_unit):
             return amount
         if unit == "mg":
             return amount / 1000.0
-        if unit in ("mcg", "µg", "ug"):
+        if unit in ("mcg", "µg", "μg", "ug"):
             return amount / 1_000_000.0
         if unit == "kg":
             return amount * 1000.0
@@ -262,14 +263,14 @@ def convert_unit(value, source_unit, target_unit):
             return amount
         if unit == "g":
             return amount * 1000.0
-        if unit in ("mcg", "µg", "ug"):
+        if unit in ("mcg", "µg", "μg", "ug"):
             return amount / 1000.0
         if unit == "kg":
             return amount * 1_000_000.0
         return amount
 
     if target == "mcg":
-        if unit in ("", "mcg", "µg", "ug"):
+        if unit in ("", "mcg", "µg", "μg", "ug"):
             return amount
         if unit == "mg":
             return amount * 1000.0
@@ -320,6 +321,94 @@ def off_nutrient_value_info(nutriments, keys, serving_g, target_unit):
             }
 
     return {"value": None, "source": None}
+
+
+# Bases an aggregated_set can use. Liquids are per 100 ml; as with the legacy
+# *_100g fields, 100 ml scales against serving_quantity exactly like 100 g.
+OFF_AGGREGATED_BASES = ("100g", "100ml")
+OFF_MASS_UNITS = {"g", "mg", "mcg", "µg", "μg", "ug", "kg"}
+OFF_ENERGY_UNITS = {"kcal", "kj"}
+OFF_ENERGY_KEYS = ("energy-kcal", "energy-kj", "energy")
+
+
+def off_has_energy(nutriments):
+    return any(
+        safe_float(nutriments.get(f"{key}{suffix}")) is not None
+        for key in ("energy-kcal", "energy")
+        for suffix in ("_serving", "_100g", "")
+    )
+
+
+def off_aggregated_nutriments(aggregated_set):
+    """Return (nutriments, problem) for a product's nutrition.aggregated_set.
+
+    Since product schema 1003, Open Food Facts stores nutrition only there. The
+    result uses the legacy *_100g / *_unit keys, so both formats share one reader.
+
+      - Amounts are per 100 g or 100 ml, whatever the label used ("source_per").
+        Any other basis is rejected rather than guessed.
+      - Each amount is read with its own unit; an unknown unit drops the nutrient.
+      - An explicit 0 is a real value and stays 0. A missing one stays missing.
+      - "source": "estimate" is Open Food Facts' guess from the ingredient list,
+        not a label, and is ignored. Legacy exports kept most of those apart, in
+        nutriments_estimated, which this builder has never read.
+      - value_computed is never read: it is a cross-check that stays on the
+        label's own basis (often per serving) when value is scaled to 100 g.
+        When a label omits a nutrient that follows from others on it (energy from
+        macros, sodium from salt), Open Food Facts puts the result in "value" with
+        modifier "~". That is accepted, but energy stated in either unit wins.
+      - Prepared-food amounts are ignored, as the legacy *_prepared fields are.
+    """
+    nutrients = aggregated_set.get("nutrients") if isinstance(aggregated_set, dict) else None
+    if not isinstance(nutrients, dict) or not nutrients:
+        return {}, "no nutrition"
+    if aggregated_set.get("preparation") not in (None, "as_sold"):
+        return {}, "prepared nutrition only"
+    basis = aggregated_set.get("per")
+    if basis not in OFF_AGGREGATED_BASES:
+        return {}, "unsupported nutrition basis"
+
+    nutriments, energies, estimated_energy = {}, [], False
+    for key, nutrient in nutrients.items():
+        if not isinstance(nutrient, dict):
+            continue
+        value = safe_float(nutrient.get("value"))
+        unit = str(nutrient.get("unit") or "").strip().lower()
+        is_energy = key in OFF_ENERGY_KEYS
+        if value is None or value < 0 or unit not in (OFF_ENERGY_UNITS if is_energy else OFF_MASS_UNITS):
+            continue
+        if nutrient.get("source") == "estimate":
+            estimated_energy = estimated_energy or is_energy
+            continue
+        if is_energy:
+            energies.append((nutrient.get("modifier") == "~", OFF_ENERGY_KEYS.index(key), value, unit))
+        else:
+            nutriments[f"{key}_100g"] = value
+            nutriments[f"{key}_unit"] = unit
+    if energies:
+        _, _, nutriments["energy-kcal_100g"], nutriments["energy-kcal_unit"] = min(energies)
+        return nutriments, None
+    return nutriments, "estimated energy only" if estimated_energy else "no energy"
+
+
+def off_product_nutriments(product):
+    """Return (nutriments, basis, problem), choosing one format per product.
+
+    Legacy nutriments win whenever they state energy (even 0), so products that
+    already had them keep their values. Otherwise the aggregated set is used if
+    it has energy. The formats are never mixed within a product.
+    """
+    legacy = product.get("nutriments")
+    if not isinstance(legacy, dict):
+        legacy = {}
+    if off_has_energy(legacy):
+        return legacy, "100g", None
+    nutrition = product.get("nutrition")
+    aggregated_set = nutrition.get("aggregated_set") if isinstance(nutrition, dict) else None
+    aggregated, problem = off_aggregated_nutriments(aggregated_set)
+    if legacy and problem:
+        return legacy, "100g", "no energy"
+    return aggregated, aggregated_set.get("per") if aggregated else "100g", problem
 
 
 def normalize_off_source(source):
@@ -715,7 +804,7 @@ def looks_like_menu_item_name(name):
 
 
 def off_food_from_product(product):
-    nutriments = product.get("nutriments", {})
+    nutriments, nutrition_basis, nutrition_problem = off_product_nutriments(product)
     serving_desc = normalize_whitespace(product.get("serving_size"))
     explicit_serving_g = safe_float(product.get("serving_quantity"))
     parsed_serving_g = parse_serving_quantity_from_text(serving_desc) if explicit_serving_g is None else None
@@ -759,7 +848,7 @@ def off_food_from_product(product):
         serving_source = "fallback_raw"
         serving_g = 100.0
         if not serving_desc:
-            serving_desc = "100g"
+            serving_desc = nutrition_basis
     else:
         portion_basis = "fixed_serving"
         serving_source = "fallback_raw"
@@ -812,7 +901,21 @@ def off_food_from_product(product):
         "sugar_g": sugar,
         "sodium_mg": sodium,
         **micros,
+        "nutrition_problem": nutrition_problem,
     }
+
+
+def off_insert_problem(candidate):
+    """Why an unmatched product can't become a new food, or None if it can."""
+    if not candidate["name"]:
+        return "no name"
+    if candidate["calories"] is None:
+        return candidate["nutrition_problem"] or "no energy"
+    if candidate["calories"] == 0:
+        return "zero calories"
+    if candidate["calories"] < 0:
+        return "negative calories"
+    return None
 
 
 def merge_open_food_facts(conn, off_path):
@@ -827,6 +930,7 @@ def merge_open_food_facts(conn, off_path):
             "matched_without_change": 0,
             "skipped": 0,
             "invalid": 0,
+            "skip_reasons": {},
         }
 
     print(f"Open Food Facts: importing {off_path}")
@@ -844,6 +948,12 @@ def merge_open_food_facts(conn, off_path):
         "invalid": 0,
     }
 
+    skip_reasons = Counter()
+
+    def skip(reason):
+        summary["skipped"] += 1
+        skip_reasons[reason] += 1
+
     with open_json_lines(off_path) as file:
         for line in file:
             summary["seen"] += 1
@@ -856,7 +966,7 @@ def merge_open_food_facts(conn, off_path):
                     f" skipped={summary['skipped']:,}"
                 )
             if not any(marker in line for marker in OFF_COUNTRY_MARKERS):
-                summary["skipped"] += 1
+                skip("not sold in the US")
                 continue
 
             try:
@@ -871,20 +981,15 @@ def merge_open_food_facts(conn, off_path):
                 countries = []
             is_us = any(tag in OFF_ACCEPTED_COUNTRIES for tag in countries)
             if not is_us:
-                summary["skipped"] += 1
+                skip("not sold in the US")
                 continue
 
             raw_barcode = normalize_barcode(product.get("code"))
             if not raw_barcode:
-                summary["skipped"] += 1
+                skip("no barcode")
                 continue
 
             candidate = off_food_from_product(product)
-            has_match_key = candidate["barcode"] or candidate["name_key"]
-            if not has_match_key:
-                summary["skipped"] += 1
-                continue
-
             summary["parsed"] += 1
             match_row_id = find_match(indexes, candidate)
 
@@ -937,8 +1042,9 @@ def merge_open_food_facts(conn, off_path):
                     summary["matched_without_change"] += 1
                 continue
 
-            if candidate["calories"] is None or candidate["calories"] <= 0 or not candidate["name"]:
-                summary["skipped"] += 1
+            problem = off_insert_problem(candidate)
+            if problem:
+                skip(problem)
                 continue
 
             cursor.execute("""
@@ -995,6 +1101,10 @@ def merge_open_food_facts(conn, off_path):
         f" skipped {summary['skipped']:,},"
         f" invalid {summary['invalid']:,}"
     )
+    print("Open Food Facts skipped, by reason:")
+    for reason, count in skip_reasons.most_common():
+        print(f"  {reason}: {count:,}")
+    summary["skip_reasons"] = dict(skip_reasons)
     return summary
 
 
